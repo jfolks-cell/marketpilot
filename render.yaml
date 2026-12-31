@@ -1,0 +1,31 @@
+# Render Blueprint for MarketPilot
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Free setup (portfolio demo):
+#   - No cost, no persistent disk. The demo workspace reseeds automatically on every start.
+#   - The service sleeps after 15 minutes without visitors, so the first visit can take ~1 minute.
+#
+# Persistent setup (paid instance plan + disk), so accounts and edits survive redeploys:
+#   Replace the marked lines below with the commented block.
+services:
+  - type: web
+    name: marketpilot
+    runtime: node # Render's Node runtime includes Bun, which this app uses.
+    plan: free
+    buildCommand: bun install --frozen-lockfile && bun run build
+    startCommand: bun run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MP_DB_PATH
+        value: data/marketpilot.sqlite
+
+    # --- Persistent disk option (needs a paid plan) -------------------------
+    # plan: 0.5c-512mb
+    # disk:
+    #   name: marketpilot-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    # envVars:
+    #   - key: MP_DB_PATH
+    #     value: /data/marketpilot.sqlite
+    # ------------------------------------------------------------------------
